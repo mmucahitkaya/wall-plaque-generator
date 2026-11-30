@@ -1,0 +1,73 @@
+# English version, navy + gold. Only the changed settings are listed;
+# everything else falls back to the defaults (see config.toml for all options).
+# Run:  python generate.py -c examples/knowledge-is-power.toml
+
+[output]
+name = "knowledge-is-power"
+
+[colors]
+base = "#1F2A44"     # navy PLA
+relief = "#C9962E"   # gold PLA
+
+[[frame]]
+inset = 7.0
+width = 1.4
+radius = 5.0
+
+[[frame]]
+inset = 10.4
+width = 0.8
+radius = 3.0
+
+[fonts.heading]
+file = "fonts/Lora-Variable.ttf"
+weight = 700
+
+[fonts.heading_italic]
+file = "fonts/Lora-Italic-Variable.ttf"
+weight = 700
+
+[fonts.body]
+file = "fonts/Lora-Variable.ttf"
+weight = 600
+
+[[block]]
+type = "text"
+font = "heading"
+size = 19.0
+tracking = 0.04
+lines = ["KNOWLEDGE IS POWER…"]
+
+[[block]]
+type = "text"
+font = "heading_italic"
+size = 16.0
+gap = 18.5
+lines = ["now $20 a month."]
+
+[[block]]
+type = "divider"
+gap = 14.0
+
+[[block]]
+type = "text"
+font = "body"
+size = 10.6
+leading = 14.4
+gap = 19.0
+lines = [
+  "For ten years, a young man shut himself in,",
+  "telling himself “learn this, and that too.”",
+]
+
+[[block]]
+type = "text"
+font = "body"
+size = 10.6
+leading = 14.4
+gap = 19.0
+lines = [
+  "The very day he was ready to earn from it,",
+  "someone invented a $20-a-month subscription",
+  "that offered the very same knowledge.",
+]

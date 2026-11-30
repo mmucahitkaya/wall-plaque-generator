@@ -1,0 +1,30 @@
+# Smallest useful config: a one-line door sign, no frame.
+# En kısa ayar dosyası: tek satırlık kapı tabelası, çerçevesiz.
+# Run:  python generate.py -c examples/minimal.toml
+
+[output]
+name = "workshop-sign"
+
+[plate]
+width = 200.0
+height = 70.0
+corner_radius = 6.0
+
+[colors]
+base = "#F2F0EA"     # white plate / beyaz zemin
+relief = "#C0392B"   # red text / kırmızı yazı
+
+[keyholes]
+from_top = 22.0
+spacing = 120.0
+
+[fonts.main]
+file = "fonts/Lora-Variable.ttf"
+weight = 700
+
+[[block]]
+type = "text"
+font = "main"
+size = 30.0
+tracking = 0.08
+lines = ["ATÖLYE"]

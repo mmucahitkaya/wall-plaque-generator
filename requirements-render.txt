@@ -1,0 +1,6 @@
+# Optional photo render: python render_blender.py ...
+# The bpy wheel only exists for one Python version per release (bpy 5.x -> Python 3.13).
+# If your Python is different, install Blender instead and use:
+#   blender -b -P render_blender.py -- out/<name>_scene.json
+-r requirements.txt
+bpy>=4.2

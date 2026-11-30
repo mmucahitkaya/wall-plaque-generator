@@ -1,0 +1,122 @@
+# ------------------------------------------------------------------
+#  Wall plaque configuration / Duvar tablosu ayarları
+#  All dimensions in mm. / Tüm ölçüler mm.
+#  Edit this file (or a copy) and run:  python generate.py -c config.toml
+# ------------------------------------------------------------------
+
+[output]
+name = "ilim-ilim-bilmektir"   # output file name prefix / çıktı dosya adı
+dir = "out"
+
+[plate]
+width = 300.0
+height = 210.0
+corner_radius = 8.0
+base_thickness = 5.0     # filament 1 (plate)  / zemin
+relief_height = 1.2      # filament 2 (raised text, frame) / kabartma yazı
+
+[colors]
+# Used for the preview, the 3MF thumbnail and the Blender render.
+# In the slicer, load matching filaments: slot 1 = base, slot 2 = relief.
+# Önizleme, 3MF küçük resmi ve render için. Slicer'da 1. slota zemin,
+# 2. slota kabartma rengindeki filamenti tak.
+base = "#1C1C1C"
+relief = "#E8E4DA"
+wall = "#A8A196"         # render background / render'daki duvar
+
+[printer]
+bed_size = [340.0, 320.0]     # Bambu Lab H2S
+bed_center = [170.0, 160.0]   # where the plaque is placed in the 3MF
+
+[layout]
+auto_fit = true          # shrink the text block if it does not fit / sığmazsa küçült
+padding = 6.0            # min. distance between text and the innermost frame
+vertical_offset = 1.0    # + moves the text block up / yukarı kaydırır
+
+[keyholes]               # T-slot hangers on the back / arka askı delikleri
+enabled = true
+from_top = 42.0          # top edge -> entry hole centre
+spacing = 150.0          # hole centre to hole centre
+head_diameter = 10.0     # screw head entry / vida başı girişi
+shank_width = 5.0        # slot for the screw shank / vida gövdesi kanalı
+slot_length = 12.0
+
+# Frame lines (relief colour). Remove both blocks for no frame.
+# Çerçeve çizgileri. Çerçeve istemiyorsan iki bloğu da sil.
+[[frame]]
+inset = 7.0
+width = 1.4
+radius = 5.0
+
+[[frame]]
+inset = 10.4
+width = 0.8
+radius = 3.0
+
+# Fonts: any TTF/OTF. `weight` only matters for variable fonts.
+# Fontlar: herhangi bir TTF/OTF. `weight` sadece değişken fontlarda etkili.
+[fonts.heading]
+file = "fonts/Lora-Variable.ttf"
+weight = 700
+
+[fonts.heading_italic]
+file = "fonts/Lora-Italic-Variable.ttf"
+weight = 700
+
+[fonts.body]
+file = "fonts/Lora-Variable.ttf"
+weight = 600
+
+# ------------------------------------------------------------------
+#  Content, top to bottom / İçerik, yukarıdan aşağıya
+#  size    = font size (em) in mm
+#  gap     = distance from the previous block's last baseline (mm)
+#  leading = baseline-to-baseline distance inside a block (mm)
+#  tracking = extra letter spacing, in em
+#  Keep body text >= ~9 mm so strokes stay printable with a 0.4 nozzle.
+# ------------------------------------------------------------------
+
+[[block]]
+type = "text"
+font = "heading"
+size = 19.0
+tracking = 0.04
+lines = ["İLİM İLİM BİLMEKTİR…"]
+
+[[block]]
+type = "text"
+font = "heading_italic"
+size = 16.0
+gap = 18.5
+lines = ["ayda 20 dolara."]
+
+[[block]]
+type = "divider"         # ——— ◆ ———
+gap = 14.0
+length = 34.0            # length of each line
+width = 0.8
+diamond = 2.6            # diamond half-size; 0 = no diamond
+
+[[block]]
+type = "text"
+font = "body"
+size = 10.8
+leading = 14.6
+gap = 19.0
+lines = [
+  "Bir genç, on yıl boyunca",
+  "“şunu da öğrenmeliyim, bunu da” diyerek",
+  "kendini eve kapattı.",
+]
+
+[[block]]
+type = "text"
+font = "body"
+size = 10.8
+leading = 14.6
+gap = 19.1
+lines = [
+  "Tam öğrendikleriyle para kazanacağı gün,",
+  "aynı bilgiyi aylık 20 dolarlık",
+  "bir abonelikle sunan bir icat çıktı.",
+]
